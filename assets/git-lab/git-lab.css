@@ -1,0 +1,614 @@
+/* git lab: the simulated terminal, the commit graph and the exercise cards
+   in the Git post. */
+
+.gl-frame {
+  /* The lab keeps its own dark palette in both site themes. */
+  --gl-bg: #11131a;
+  --gl-panel: #171a23;
+  --gl-line: #2a2e3b;
+  --gl-fg: #d7dae0;
+  --gl-dim: #8b93a7;
+  --gl-ink: #0b0f19;
+
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--gl-bg);
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.gl-frame.gl-focused {
+  border-color: var(--accent-primary);
+}
+
+/* ----- toolbar ----- */
+
+.gl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.gl-task {
+  min-width: 0;
+}
+
+.gl-task-label {
+  font-family: var(--font-title);
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.gl-task-done {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .gl-task-done {
+  color: #4ade80;
+}
+
+.gl-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.gl-btn {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.gl-btn:hover {
+  color: var(--accent-primary);
+  border-color: var(--border-focus);
+}
+
+.gl-btn:focus-visible,
+.gl-link:focus-visible,
+.gl-graph:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.gl-graph:focus-visible {
+  outline-offset: -2px;
+}
+
+.gl-hint {
+  padding: 0.45rem 0.75rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.gl-hint code {
+  cursor: pointer;
+}
+
+.gl-hint code:hover {
+  color: var(--accent-primary);
+}
+
+/* ----- layout ----- */
+
+.gl-body {
+  display: flex;
+  flex-direction: column;
+  color: var(--gl-fg);
+  /* dark scrollbars, whatever the site theme */
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gl-line) transparent;
+}
+
+.gl-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--gl-panel);
+  border-bottom: 1px solid var(--gl-line);
+}
+
+.gl-graph {
+  height: 170px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.gl-term {
+  height: 330px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  cursor: text;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  line-height: 1.45;
+}
+
+.gl-frame.gl-docked {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 860px);
+  margin: 0;
+  z-index: 90;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Along the bottom of a narrow window: terminal on the left, graph beside it. */
+.gl-docked .gl-body {
+  flex-direction: row-reverse;
+  height: min(44vh, 340px);
+}
+
+.gl-docked .gl-side {
+  width: 42%;
+  flex-shrink: 0;
+  border-bottom: 0;
+  border-left: 1px solid var(--gl-line);
+}
+
+.gl-docked .gl-graph {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.gl-docked .gl-term {
+  flex: 1;
+  height: auto;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .gl-docked .gl-body {
+    flex-direction: column;
+    height: 46vh;
+  }
+
+  .gl-docked .gl-side {
+    width: auto;
+    border-left: 0;
+    border-bottom: 1px solid var(--gl-line);
+  }
+
+  .gl-docked .gl-graph {
+    flex: none;
+    height: 84px;
+  }
+}
+
+/* On a wide window the docked lab becomes a column beside the article. */
+@media (min-width: 1200px) {
+  .gl-frame.gl-docked {
+    display: flex;
+    flex-direction: column;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    left: auto;
+    transform: none;
+    width: clamp(420px, calc(100vw - 800px), 760px);
+    border: 0;
+    border-left: 1px solid var(--border-color);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .gl-frame.gl-docked.gl-focused {
+    border-left-color: var(--accent-primary);
+  }
+
+  .gl-docked .gl-bar {
+    flex-wrap: wrap;
+  }
+
+  .gl-docked .gl-body {
+    flex: 1;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .gl-docked .gl-side {
+    width: auto;
+    flex: 0 1 auto;
+    max-height: 48%;
+    border-left: 0;
+    border-bottom: 1px solid var(--gl-line);
+  }
+
+  .gl-docked .gl-graph {
+    flex: 0 1 auto;
+  }
+}
+
+/* ----- working directory and staging area ----- */
+
+.gl-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--gl-line);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.gl-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.gl-area-name {
+  color: var(--gl-dim);
+  margin-right: 0.15rem;
+  white-space: nowrap;
+}
+
+.gl-none {
+  color: var(--gl-dim);
+  font-style: italic;
+}
+
+.gl-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--gl-line);
+  border-radius: 4px;
+  color: var(--gl-fg);
+  white-space: nowrap;
+}
+
+.gl-chip-work {
+  border-color: #b4585a;
+  color: #ffa198;
+}
+
+.gl-chip-staged {
+  border-color: #3d8b4b;
+  color: #7ee787;
+}
+
+.gl-chip-bad {
+  background: #ff7b72;
+  border-color: #ff7b72;
+  color: var(--gl-ink);
+}
+
+/* ----- commit graph ----- */
+
+.gl-empty {
+  margin: 0;
+  padding: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--gl-dim);
+}
+
+.gl-graph-inner {
+  display: flex;
+  padding: 4px 0.75rem 4px 0.5rem;
+}
+
+.gl-commits {
+  flex: 1;
+  min-width: 0;
+}
+
+.gl-graph svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.gl-edge {
+  fill: none;
+  stroke-width: 2;
+}
+
+.gl-dot {
+  stroke-width: 2;
+}
+
+.gl-ring {
+  fill: none;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.gl-ghost {
+  stroke-dasharray: 3 3;
+  opacity: 0.55;
+}
+
+.gl-dot.gl-ghost {
+  stroke-dasharray: none;
+  stroke-width: 1.5;
+}
+
+.gl-commit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 26px;
+  padding-left: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gl-commit-ghost .gl-hash,
+.gl-commit-ghost .gl-subject {
+  opacity: 0.55;
+}
+
+.gl-hash {
+  color: #e3c14a;
+}
+
+.gl-subject {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-sans);
+  color: var(--gl-fg);
+}
+
+.gl-ref,
+.gl-hash,
+.gl-lost {
+  flex-shrink: 0;
+}
+
+.gl-lost {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--gl-dim);
+}
+
+.gl-ref {
+  padding: 0 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.gl-ref-branch {
+  border-color: var(--lane);
+  color: var(--lane);
+}
+
+.gl-ref-current,
+.gl-ref-head {
+  background: var(--lane, #d7dae0);
+  border-color: var(--lane, #d7dae0);
+  color: var(--gl-ink);
+  font-weight: 500;
+}
+
+.gl-ref-remote {
+  border-color: var(--gl-dim);
+  border-style: dashed;
+  color: var(--gl-dim);
+}
+
+.gl-ref-tag {
+  border-color: #e3c14a;
+  border-radius: 4px;
+  color: #e3c14a;
+}
+
+/* ----- terminal ----- */
+
+.gl-row {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 8;
+  min-height: 1.45em;
+}
+
+.gl-line {
+  display: flex;
+  align-items: baseline;
+  cursor: text;
+}
+
+.gl-prompt,
+.gl-c-p {
+  color: #7ee787;
+  white-space: pre;
+}
+
+.gl-input {
+  flex: 1;
+  min-width: 4ch;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--gl-fg);
+  caret-color: var(--gl-fg);
+  font: inherit;
+  font-variant-ligatures: none;
+}
+
+@media (pointer: coarse) {
+  /* Below 16px, iOS zooms the page when the field takes focus. */
+  .gl-input {
+    font-size: 16px;
+  }
+}
+
+.gl-c-r {
+  color: #ff7b72;
+}
+
+.gl-c-g {
+  color: #7ee787;
+}
+
+.gl-c-y {
+  color: #e3c14a;
+}
+
+.gl-c-c {
+  color: #79c0ff;
+}
+
+.gl-c-d {
+  color: var(--gl-dim);
+}
+
+.gl-c-b {
+  font-weight: 600;
+}
+
+.gl-docked-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.gl-link {
+  font: inherit;
+  color: var(--accent-primary);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ----- exercise cards ----- */
+
+.git-exercise {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.git-exercise.gx-active {
+  border-color: var(--accent-primary);
+}
+
+.gx-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.gx-title {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.gx-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-body ol.gx-tasks {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+
+.gx-tasks li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.gx-mark {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gx-done {
+  color: var(--text-muted);
+}
+
+.gx-done .gx-mark {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-card);
+}
+
+.gx-current {
+  color: var(--text-primary);
+}
+
+.gx-current .gx-mark {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+@media (max-width: 640px) {
+  /* The reference tables are wider than a phone; let them scroll sideways. */
+  .post-body table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .gl-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gl-actions {
+    justify-content: flex-end;
+  }
+}
