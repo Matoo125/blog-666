@@ -1,0 +1,284 @@
+/* Visual introduction to game theory: widgets that sit around the quiz.
+   Uses the site's theme variables, so it follows the light and dark themes. */
+
+:root {
+  --gtv-a: #4f46e5;
+  --gtv-b: #c2410c;
+  --gtv-ok: #15803d;
+  --gtv-bad: #dc2626;
+  --gtv-inv: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --gtv-a: #818cf8;
+  --gtv-b: #fb923c;
+  --gtv-ok: #4ade80;
+  --gtv-bad: #f87171;
+  --gtv-inv: #0b0f19;
+}
+
+.gtv-card {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  padding: 1.25rem;
+  margin: 2rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.post-body .gtv-card p { margin: 0 0 0.8rem; }
+.post-body .gtv-card p:last-child { margin-bottom: 0; }
+
+.gtv-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.6rem;
+}
+
+.gtv-dim { color: var(--text-muted); font-size: 0.88rem; }
+.gtv-scroll { overflow-x: auto; }
+.gtv-pa { color: var(--gtv-a); }
+.gtv-pb { color: var(--gtv-b); }
+
+.gtv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.gtv-btn {
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.gtv-btn:hover:not(:disabled) { border-color: var(--border-focus); }
+.gtv-btn:disabled { opacity: 0.45; cursor: default; }
+
+.gtv-btn[aria-pressed="true"],
+.gtv-btn.gtv-primary {
+  color: var(--gtv-inv);
+  background: var(--gtv-a);
+  border-color: var(--gtv-a);
+}
+
+.gtv-btn:focus-visible,
+.gtv-cell:focus-visible,
+.gtv-select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.gtv-select {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+}
+
+.gtv-range {
+  width: 100%;
+  max-width: 26rem;
+  accent-color: var(--accent-primary);
+}
+
+.gtv-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.gtv-result {
+  border-left: 3px solid var(--accent-primary);
+  background: var(--bg-secondary);
+  border-radius: 0 6px 6px 0;
+  padding: 0.6rem 0.9rem;
+  margin-top: 0.75rem;
+  color: var(--text-primary);
+  min-height: 2.6rem;
+}
+
+.gtv-result strong { font-family: var(--font-title); }
+
+.gtv-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.gtv-stat {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+}
+
+.gtv-stat b {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.gtv-stat span {
+  display: block;
+  line-height: 1.4;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Payoff matrix ---------- */
+
+.post-body table.gtv-matrix {
+  width: auto;
+  min-width: min(100%, 26rem);
+  margin: 0.5rem 0;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.9rem;
+}
+
+.post-body .gtv-matrix th,
+.post-body .gtv-matrix td {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+
+.post-body .gtv-matrix th { padding: 0.25rem 0.6rem; color: var(--text-secondary); }
+.post-body .gtv-matrix th.gtv-pa { color: var(--gtv-a); text-align: right; }
+.post-body .gtv-matrix th.gtv-pb { color: var(--gtv-b); }
+.gtv-matrix .gtv-who { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.gtv-cell {
+  display: block;
+  width: 100%;
+  min-width: 6.5rem;
+  min-height: 4.2rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background: var(--bg-secondary);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.gtv-cell b { font-weight: 500; }
+.gtv-cell b.gtv-best { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.gtv-cell small { display: block; font-family: var(--font-sans); font-size: 0.7rem; min-height: 1.1em; color: var(--text-muted); }
+.gtv-cell.gtv-sel { border-color: var(--text-primary); }
+.gtv-cell.gtv-nash { background: color-mix(in srgb, var(--gtv-ok) 18%, var(--bg-secondary)); }
+.gtv-cell.gtv-nash small { color: var(--gtv-ok); font-weight: 700; }
+.gtv-cell.gtv-goto { border-color: var(--border-focus); border-style: dashed; }
+
+/* ---------- SVG ---------- */
+
+.gtv-card svg { display: block; width: 100%; height: auto; }
+.gtv-card svg text { font-family: var(--font-sans); font-size: 13px; fill: var(--text-primary); }
+.gtv-card svg text.gtv-sm { font-size: 11.5px; }
+.gtv-card svg text.gtv-muted { fill: var(--text-muted); }
+.gtv-card svg text.gtv-ta { fill: var(--gtv-a); font-weight: 600; }
+.gtv-card svg text.gtv-tb { fill: var(--gtv-b); font-weight: 600; }
+.gtv-card svg text.gtv-inv { fill: var(--gtv-inv); font-weight: 600; }
+.gtv-axis { fill: none; stroke: var(--border-focus); stroke-width: 1; }
+.gtv-grid { fill: none; stroke: var(--border-color); stroke-width: 1; }
+.gtv-la { fill: none; stroke: var(--gtv-a); stroke-width: 2; stroke-opacity: 0.45; }
+.gtv-lb { fill: none; stroke: var(--gtv-b); stroke-width: 2; stroke-opacity: 0.45; }
+.gtv-env { fill: none; stroke: var(--text-primary); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.gtv-mark { fill: var(--text-primary); stroke: var(--bg-card); stroke-width: 2; }
+.gtv-guide { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.gtv-edge { fill: none; stroke: var(--border-focus); stroke-width: 2.5; stroke-linecap: round; }
+.gtv-edge.gtv-chosen { stroke: var(--gtv-ok); stroke-width: 4.5; }
+.gtv-edge.gtv-dead { stroke-dasharray: 3 6; opacity: 0.5; }
+.gtv-node-a { fill: var(--gtv-a); }
+.gtv-node-b { fill: var(--gtv-b); }
+.gtv-leaf { fill: var(--bg-secondary); stroke: var(--border-focus); stroke-width: 1.5; }
+.gtv-leaf.gtv-chosen { stroke: var(--gtv-ok); stroke-width: 2.5; }
+.gtv-fade { opacity: 0.35; }
+
+.gtv-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.gtv-split .gtv-stats { grid-template-columns: 1fr; margin-top: 0; }
+
+/* ---------- Repeated game ---------- */
+
+.gtv-moves {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), 20px) auto;
+  gap: 3px 2px;
+  align-items: center;
+  padding: 2px 0 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.gtv-moves i {
+  width: 18px;
+  height: 22px;
+  border-radius: 3px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  color: var(--gtv-inv);
+  background: var(--gtv-ok);
+}
+
+.gtv-moves i.gtv-d { background: var(--gtv-bad); }
+.gtv-moves .gtv-name { padding-right: 0.5rem; font-weight: 600; color: var(--text-primary); }
+.gtv-moves .gtv-score { padding-left: 0.5rem; font-family: var(--font-title); font-weight: 700; color: var(--text-primary); }
+
+.post-body .gtv-card table.gtv-table { margin: 0.5rem 0 0; font-size: 0.88rem; }
+.post-body .gtv-card .gtv-table th, .post-body .gtv-card .gtv-table td { padding: 0.35rem 0.6rem; }
+
+.gtv-meter {
+  display: inline-block;
+  height: 0.6rem;
+  border-radius: 3px;
+  background: var(--gtv-a);
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Levels of reasoning ---------- */
+
+.gtv-levels { display: grid; gap: 4px; margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-muted); }
+.gtv-level { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.5rem; align-items: center; }
+.gtv-level span:last-child { display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); font-family: var(--font-mono); }
+.gtv-level i { display: block; height: 1rem; border-radius: 3px; background: var(--gtv-a); opacity: 0.5; min-width: 2px; }
+.gtv-level:last-child i { opacity: 1; }
+
+@media (max-width: 560px) {
+  .gtv-card { padding: 1rem 0.8rem; }
+  .gtv-split { grid-template-columns: 1fr; }
+  .gtv-cell { min-width: 5.2rem; font-size: 0.95rem; }
+}
