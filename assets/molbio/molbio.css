@@ -1,0 +1,510 @@
+/* Visual introduction to molecular biology: figures and widgets.
+   Uses the site's theme variables, so it follows the light and dark themes. */
+
+:root {
+  /* Bases */
+  --mb-a: #15803d;
+  --mb-t: #dc2626;
+  --mb-u: #c2410c;
+  --mb-g: #a16207;
+  --mb-c: #2563eb;
+  --mb-on: #ffffff;
+
+  /* Molecules in the schematic figures */
+  --mb-dna: #4f46e5;
+  --mb-new: #be185d;
+  --mb-rna: #c2410c;
+  --mb-protein: #0f766e;
+
+  /* Amino acid classes */
+  --mb-np: #52525b;
+  --mb-pol: #0f766e;
+  --mb-pos: #7c3aed;
+  --mb-neg: #be185d;
+}
+
+html[data-theme="dark"] {
+  --mb-a: #4ade80;
+  --mb-t: #f87171;
+  --mb-u: #fb923c;
+  --mb-g: #facc15;
+  --mb-c: #60a5fa;
+  --mb-on: #0b0f19;
+
+  --mb-dna: #818cf8;
+  --mb-new: #f472b6;
+  --mb-rna: #fb923c;
+  --mb-protein: #2dd4bf;
+
+  --mb-np: #a1a1aa;
+  --mb-pol: #2dd4bf;
+  --mb-pos: #a78bfa;
+  --mb-neg: #f472b6;
+}
+
+/* ---------- Figures ---------- */
+
+.mb-fig {
+  margin: 2rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  padding: 1rem 1rem 0.85rem;
+}
+
+.mb-fig figcaption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+.mb-scroll {
+  overflow-x: auto;
+}
+
+.mb-fig svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.mb-fig svg text {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  fill: var(--text-primary);
+}
+
+.mb-fig svg text.mb-sm { font-size: 11.5px; }
+.mb-fig svg text.mb-b { font-weight: 600; }
+.mb-fig svg text.mb-muted { fill: var(--text-muted); }
+.mb-fig svg text.mb-on { fill: var(--mb-on); font-weight: 600; }
+.mb-fig svg text.mb-t-dna { fill: var(--mb-dna); font-weight: 600; }
+.mb-fig svg text.mb-t-new { fill: var(--mb-new); font-weight: 600; }
+.mb-fig svg text.mb-t-rna { fill: var(--mb-rna); font-weight: 600; }
+.mb-fig svg text.mb-t-protein { fill: var(--mb-protein); font-weight: 600; }
+
+.mb-line { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+.mb-dash { stroke-dasharray: 5 4; }
+.mb-ah { fill: var(--text-muted); }
+.mb-ah-new { fill: var(--mb-new); }
+.mb-ah-rna { fill: var(--mb-rna); }
+.mb-ah-protein { fill: var(--mb-protein); }
+
+.mb-s-dna { fill: none; stroke: var(--mb-dna); stroke-width: 4; stroke-linecap: round; }
+.mb-s-new { fill: none; stroke: var(--mb-new); stroke-width: 4; stroke-linecap: round; }
+.mb-s-rna { fill: none; stroke: var(--mb-rna); stroke-width: 4; stroke-linecap: round; }
+.mb-s-protein { fill: none; stroke: var(--mb-protein); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.mb-rungs { fill: none; stroke: var(--text-muted); stroke-opacity: 0.55; }
+
+.mb-f-dna { fill: var(--mb-dna); }
+.mb-f-new { fill: var(--mb-new); }
+.mb-f-rna { fill: var(--mb-rna); }
+.mb-f-protein { fill: var(--mb-protein); }
+.mb-f-protein2 { fill: var(--mb-protein); fill-opacity: 0.55; }
+.mb-f-a { fill: var(--mb-a); }
+.mb-f-t { fill: var(--mb-t); }
+.mb-f-g { fill: var(--mb-g); }
+.mb-f-c { fill: var(--mb-c); }
+
+.mb-box-dna { fill: var(--mb-dna); fill-opacity: 0.12; stroke: var(--mb-dna); stroke-width: 1.5; }
+.mb-box-rna { fill: var(--mb-rna); fill-opacity: 0.12; stroke: var(--mb-rna); stroke-width: 1.5; }
+.mb-box-protein { fill: var(--mb-protein); fill-opacity: 0.12; stroke: var(--mb-protein); stroke-width: 1.5; }
+.mb-blob { fill: var(--bg-secondary); stroke: var(--border-focus); stroke-width: 1.5; }
+.mb-blob-soft { fill: var(--bg-secondary); fill-opacity: 0.7; stroke: var(--border-focus); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.mb-band { fill: var(--accent-primary); fill-opacity: 0.14; }
+.mb-dot { fill: var(--accent-primary); }
+.mb-faded { opacity: 0.4; }
+
+/* ---------- Widget cards ---------- */
+
+.mb-card {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  padding: 1.25rem;
+  margin: 2rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.post-body .mb-card p {
+  margin: 0 0 0.8rem;
+}
+
+.post-body .mb-card p:last-child {
+  margin-bottom: 0;
+}
+
+.mb-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.6rem;
+}
+
+.mb-dim {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.mb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.mb-controls .mb-sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border-color);
+  margin: 0 0.2rem;
+}
+
+.mb-btn {
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.mb-btn:hover:not(:disabled) {
+  border-color: var(--border-focus);
+}
+
+.mb-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mb-btn[aria-pressed="true"],
+.mb-btn.mb-primary {
+  color: #fff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+html[data-theme="dark"] .mb-btn[aria-pressed="true"],
+html[data-theme="dark"] .mb-btn.mb-primary {
+  color: #0b0f19;
+}
+
+.mb-btn:focus-visible,
+.mb-tile:focus-visible,
+.mb-codon:focus-visible,
+.mb-input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.mb-input {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.mb-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- Sequence tiles ---------- */
+
+.mb-seq {
+  display: inline-block;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.mb-rowlabel {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.55rem 0 0.2rem;
+  white-space: nowrap;
+}
+
+.mb-row {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 19px);
+  gap: 2px 0;
+}
+
+.mb-tile {
+  width: 17px;
+  height: 26px;
+  margin: 0 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+  color: var(--mb-on);
+  background: var(--text-muted);
+}
+
+button.mb-tile {
+  cursor: pointer;
+}
+
+.mb-tile[data-b="A"] { background: var(--mb-a); }
+.mb-tile[data-b="T"] { background: var(--mb-t); }
+.mb-tile[data-b="U"] { background: var(--mb-u); }
+.mb-tile[data-b="G"] { background: var(--mb-g); }
+.mb-tile[data-b="C"] { background: var(--mb-c); }
+
+.mb-tile.mb-off { opacity: 0.35; }
+.mb-tile.mb-hidden { visibility: hidden; }
+.mb-tile.mb-changed { box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text-primary); position: relative; z-index: 1; }
+.mb-tile.mb-sel { box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent-primary); position: relative; z-index: 2; }
+.mb-tile.mb-reading { transform: translateY(-3px); }
+
+.mb-aa {
+  grid-column: span 3;
+  margin: 0 1.5px;
+  height: 26px;
+  line-height: 24px;
+  border-radius: 13px;
+  border: 1.5px solid var(--mb-aa, var(--text-muted));
+  background: color-mix(in srgb, var(--mb-aa, var(--text-muted)) 16%, transparent);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mb-aa.mb-hidden { visibility: hidden; }
+.mb-aa.mb-diff { box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text-primary); }
+.mb-aa[data-k="np"], .mb-key[data-k="np"] { --mb-aa: var(--mb-np); }
+.mb-aa[data-k="pol"], .mb-key[data-k="pol"] { --mb-aa: var(--mb-pol); }
+.mb-aa[data-k="pos"], .mb-key[data-k="pos"] { --mb-aa: var(--mb-pos); }
+.mb-aa[data-k="neg"], .mb-key[data-k="neg"] { --mb-aa: var(--mb-neg); }
+.mb-aa[data-k="stop"] {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-card);
+}
+
+.mb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+.mb-key::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+  border: 1.5px solid var(--mb-aa);
+  background: color-mix(in srgb, var(--mb-aa) 30%, transparent);
+}
+
+.mb-key[data-k="stop"]::before {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+}
+
+.mb-result {
+  border-left: 3px solid var(--accent-primary);
+  background: var(--bg-secondary);
+  border-radius: 0 6px 6px 0;
+  padding: 0.6rem 0.9rem;
+  margin-top: 0.75rem;
+  color: var(--text-primary);
+  min-height: 2.6rem;
+}
+
+.mb-result strong { font-family: var(--font-title); }
+
+/* ---------- Base pairing ---------- */
+
+.mb-pair-rows {
+  display: inline-grid;
+  grid-template-columns: auto repeat(var(--n), 26px) auto;
+  align-items: center;
+  gap: 3px 0;
+  padding: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.mb-pair-rows .mb-tile {
+  width: 24px;
+  height: 28px;
+  line-height: 28px;
+}
+
+.mb-end { padding: 0 0.5rem; white-space: nowrap; }
+
+.mb-bond {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.mb-bond i {
+  width: 2px;
+  height: 100%;
+  background: var(--text-muted);
+  border-radius: 1px;
+}
+
+.mb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.mb-stat {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+}
+
+.mb-stat b {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.mb-stat span {
+  display: block;
+  line-height: 1.4;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.mb-stat.mb-wide { grid-column: 1 / -1; }
+.mb-stat.mb-wide b { font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 0.08em; }
+
+/* ---------- Codon table ---------- */
+
+.mb-codons {
+  display: grid;
+  grid-template-columns: 1.6rem repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.mb-ch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.mb-cblock {
+  display: grid;
+  gap: 2px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.mb-codon {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  font: inherit;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--mb-aa, var(--text-muted)) 14%, transparent);
+  border: 1.5px solid transparent;
+  border-left: 4px solid var(--mb-aa, var(--text-muted));
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.mb-codon[data-k="np"] { --mb-aa: var(--mb-np); }
+.mb-codon[data-k="pol"] { --mb-aa: var(--mb-pol); }
+.mb-codon[data-k="pos"] { --mb-aa: var(--mb-pos); }
+.mb-codon[data-k="neg"] { --mb-aa: var(--mb-neg); }
+.mb-codon[data-k="stop"] { --mb-aa: var(--text-primary); }
+
+.mb-codon.mb-hl {
+  border-color: var(--text-primary);
+  background: color-mix(in srgb, var(--mb-aa, var(--text-muted)) 38%, transparent);
+  font-weight: 700;
+}
+
+.mb-codons.mb-has-hl .mb-codon:not(.mb-hl) { opacity: 0.45; }
+
+/* ---------- PCR ---------- */
+
+.mb-range {
+  width: 100%;
+  max-width: 26rem;
+  accent-color: var(--accent-primary);
+}
+
+.mb-big {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.mb-copies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 26rem;
+  min-height: 1.5rem;
+  margin: 0.6rem 0;
+}
+
+.mb-copies i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--mb-dna);
+}
+
+.mb-copies i:first-child { background: var(--mb-new); }
+
+@media (max-width: 520px) {
+  .mb-card { padding: 1rem 0.8rem; }
+  .mb-codons { font-size: 0.68rem; gap: 2px; }
+  .mb-codon { padding: 2px 3px; border-left-width: 3px; }
+  .mb-cblock { padding: 2px; }
+}
