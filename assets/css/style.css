@@ -1244,3 +1244,44 @@ li.cv-value {
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
+
+/* GitHub facts on project pages */
+.repo-facts {
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.repo-facts h2 {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.repo-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.repo-facts dt {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.repo-facts dd {
+  margin: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.repo-facts a {
+  color: var(--accent-primary);
+}
+
+.repo-facts a:hover {
+  color: var(--accent-hover);
+}

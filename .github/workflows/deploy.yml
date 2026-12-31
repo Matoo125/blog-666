@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - master
+  schedule:
+    # Daily at 04:17 UTC, to refresh the GitHub facts on project pages
+    - cron: "17 4 * * *"
 
 permissions:
   contents: read
@@ -32,6 +35,8 @@ jobs:
         
       - name: Build Eleventy site
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

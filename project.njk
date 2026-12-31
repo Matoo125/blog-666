@@ -38,4 +38,45 @@ description: "{{ project.description }}"
       {% endfor %}
     </div>
   {% endif %}
+
+  {% set facts = github[project.repo] %}
+  {% if facts %}
+    <section class="repo-facts" aria-labelledby="repo-facts-heading">
+      <h2 id="repo-facts-heading">On GitHub</h2>
+      <dl>
+        <div>
+          <dt>Repository</dt>
+          <dd><a href="{{ facts.url }}" target="_blank" rel="noopener">{{ project.repo }}</a></dd>
+        </div>
+        <div>
+          <dt>Last updated</dt>
+          <dd><time datetime="{{ facts.updated }}">{{ facts.updated | postDate }}</time></dd>
+        </div>
+        {% if facts.languages.length %}
+          <div>
+            <dt>Languages</dt>
+            <dd>{% for language in facts.languages %}{{ language.name }} {{ language.percent }}%{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+          </div>
+        {% endif %}
+        {% if facts.release %}
+          <div>
+            <dt>Latest release</dt>
+            <dd><a href="{{ facts.release.url }}" target="_blank" rel="noopener">{{ facts.release.name }}</a>{% if facts.release.prerelease %} (pre-release){% endif %}</dd>
+          </div>
+        {% endif %}
+        {% if facts.license %}
+          <div>
+            <dt>License</dt>
+            <dd>{{ facts.license }}</dd>
+          </div>
+        {% endif %}
+        {% if facts.stars %}
+          <div>
+            <dt>Stars</dt>
+            <dd>{{ facts.stars }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+    </section>
+  {% endif %}
 </article>
