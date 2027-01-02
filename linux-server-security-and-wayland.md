@@ -149,7 +149,7 @@ On Wayland, applications talk to the **compositor** (GNOME's Mutter, KDE's KWin,
 * **Window contents** are not visible to other applications through the core protocol.
 * **Screen sharing** on the major desktops goes through a portal, which asks you what to share.
 
-Wayland is also no longer the experimental option. [GNOME 50](https://www.theregister.com/2026/03/19/gnome_50/) removed its X11 session in March 2026, and KDE [is dropping its own](https://blogs.kde.org/2025/11/26/going-all-in-on-a-wayland-future/) with Plasma 6.8. Old X11 applications keep running through a compatibility layer called Xwayland.
+Wayland is also no longer the experimental option. [GNOME 50](https://www.theregister.com/2026/03/19/gnome_50/) removed its X11 session in March 2026, and KDE did the same with [Plasma 6.8](https://kde.org/announcements/plasma/6/6.8.0/) in October. Old X11 applications keep running through a compatibility layer called Xwayland.
 
 To see what you are running:
 
