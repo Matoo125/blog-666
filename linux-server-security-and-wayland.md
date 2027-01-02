@@ -189,7 +189,7 @@ Code inside can't read `~/.ssh`, because that directory isn't there. Don't mount
 
 ---
 
-## Part 3: Protecting the Connection
+## Part 3: Protecting Your Access
 
 The next step is to limit what an attacker gains even if your desktop is compromised.
 
@@ -214,6 +214,17 @@ ssh -J you@bastion you@internal
 ```
 
 The bastion only relays encrypted traffic and never gets access to your keys.
+
+<h3 id="passwords-still-matter">Passwords Still Matter</h3>
+
+Turning off password logins for SSH doesn't get rid of passwords. The one for your hosting account may be the most important of all: whoever gets into that account can usually open a console, reset the root password, or delete the server, whatever your SSH settings say. The same goes for the email address that can reset it, and for the accounts that control your domain and your code.
+
+* **Use a password manager**, with a different random password for every account. A leak at one site then doesn't open the others.
+* **Use a passphrase for the few you have to type**, such as the password manager itself and disk encryption. [Six words picked at random](https://www.eff.org/dice) are strong and can be memorized. Let dice or a program choose them, because people are bad at being random.
+* **Turn on two-factor authentication**, starting with email and hosting. Prefer a passkey or the hardware token you already have for SSH. Both are tied to the real site, so a fake login page can't use them, while a code from an app can be typed into the wrong page.
+* **Keep recovery codes offline.** Otherwise losing your laptop can lock you out of the accounts you need to respond.
+
+You don't need to change passwords on a schedule. [NIST's guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) now tell services not to require it. Change one when you have reason to think it has leaked.
 
 ---
 
@@ -278,6 +289,7 @@ Step 1 only works if the backup token is already registered and isn't in the sam
 
 * [SSH keys live on a hardware token](#keep-the-key-out-of-reach)
 * [X11 forwarding](#x11-reaches-across-ssh) and [agent forwarding](#dont-forward-your-agent) are off
+* [Your hosting and email accounts](#passwords-still-matter) have unique passwords and two-factor authentication
 
 **For the bad day**
 
